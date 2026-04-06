@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Dashboard</title>
+
+  <!-- stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+
+  <!-- chart js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <button onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- header -->
+    <header>
+      <h1>Finance Dashboard</h1>
+
+      <div class="role-box">
+        <label>Role:</label>
+        <select id="role">
+          <option value="viewer">Viewer</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- summary cards -->
+    <div class="cards">
+      <div class="card">
+        <p>Total Balance</p>
+        <h2 id="balance">₹0</h2>
+      </div>
+
+      <div class="card">
+        <p>Income</p>
+        <h2 id="income">₹0</h2>
+      </div>
+
+      <div class="card">
+        <p>Expenses</p>
+        <h2 id="expense">₹0</h2>
+      </div>
+    </div>
+
+    <!-- charts -->
+    <div class="charts">
+      <canvas id="lineChart"></canvas>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- admin section -->
+    <div id="adminSection" class="admin hidden">
+      <h3>Add Transaction</h3>
+
+      <input type="date" id="date">
+      <input type="number" id="amount" placeholder="Amount">
+      <input type="text" id="category" placeholder="Category">
+
+      <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+
+      <button onclick="addTransaction()">Add</button>
+    </div>
+
+    <!-- search -->
+    <input
+      type="text"
+      id="search"
+      placeholder="Search by category..."
+      onkeyup="renderTable()"
+    >
+
+    <!-- table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Category</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <!-- insights -->
+    <div class="insights">
+      <h3>Insights</h3>
+      <p id="insightText"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
